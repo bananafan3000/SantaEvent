@@ -1,0 +1,22 @@
+# Players within this many blocks of Santa hear "Ho Ho Ho" and see the snow.
+hohoho-radius: 120
+# Santa flies this many blocks above the spot where /santa was typed.
+height: 40
+# Two corners (x z) of the spawn area. Santa flies an oval inside it.
+# Leave one empty and Santa circles the spot where /santa was typed instead.
+area-corner-1: '-130 -148'
+area-corner-2: '69 5'
+circle-radius: 25
+# Flying speed in blocks per second.
+speed: 8
+# Number of presents and seconds between drops.
+presents: 15
+seconds-between-presents: 4
+# Seconds the snow keeps falling after Santa leaves.
+snow-linger-seconds: 20
+# Optional: a Minecraft player name whose skin Santa wears (for example a player with a Santa skin).
+# Leave empty and Santa wears the Santa skin from the SantaEvent resource pack.
+santa-skin-player: ''
+# Sound played once when Santa arrives. Needs the SantaEvent-sounds resource pack on the server.
+# Set to '' to use built-in Minecraft sounds instead.
+summon-sound: 'santaevent:hohoho'
