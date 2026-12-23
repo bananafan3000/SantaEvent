@@ -12,3 +12,6 @@ Paper 1.21.11 plugin: Santa flies over spawn on his sled with reindeer and drops
 
 ## Resource pack
 `resourcepack/` holds the ho-ho-ho sound and Santa skin. Zip its contents and host it, then set `resource-pack` + `resource-pack-sha1` in `server.properties`.
+
+## Other plugins in this repo
+- [DubleEc](DubleEc/) - double-size ender chests, plus `/ec` for ops

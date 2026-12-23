@@ -1,0 +1,15 @@
+name: DubleEc
+version: '1.0.1'
+main: dev.unstablekits.dubleec.DubleEcPlugin
+api-version: '1.21'
+description: Makes every ender chest twice as big and lets ops open anyone's ender chest.
+commands:
+  ec:
+    description: Open your ender chest, or another player's.
+    usage: /ec [player]
+    aliases: [enderchest, echest]
+    permission: dubleec.command
+permissions:
+  dubleec.command:
+    description: Use /ec and /ec <player>
+    default: op
