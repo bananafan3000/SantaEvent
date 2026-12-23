@@ -2,7 +2,7 @@
 
 Paper 1.21.11 plugin: every ender chest has 54 slots instead of 27.
 
-Download: [DubleEc-1.0.0.jar](DubleEc-1.0.0.jar). Put it in the server's `plugins/` folder and restart.
+Download: [DubleEc-1.0.1.jar](DubleEc-1.0.1.jar). Put it in the server's `plugins/` folder and restart, or run `/plugman load DubleEc-1.0.1`.
 
 ## Commands (ops only, perm `dubleec.command`)
 - `/ec` - open your own ender chest

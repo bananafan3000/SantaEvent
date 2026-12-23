@@ -1,15 +1,11 @@
 package dev.unstablekits.dubleec;
 
-import java.util.List;
-import java.util.Map;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.Statistic;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
-import org.bukkit.command.Command;
-import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
@@ -28,11 +24,9 @@ import org.bukkit.inventory.EquipmentSlot;
 final class ChestListener implements Listener {
 
     private final DubleEcPlugin plugin;
-    private final PluginCommand command;
 
-    ChestListener(DubleEcPlugin plugin, PluginCommand command) {
+    ChestListener(DubleEcPlugin plugin) {
         this.plugin = plugin;
-        this.command = command;
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
@@ -94,13 +88,9 @@ final class ChestListener implements Listener {
         plugin.quit(event.getPlayer());
     }
 
-    /** Once every plugin has loaded, make sure these names lead here and not to e.g. EssentialsX. */
+    /** Every plugin has loaded by now, so nobody can take the command names back. */
     @EventHandler
     public void onServerLoad(ServerLoadEvent event) {
-        Map<String, Command> commands = Bukkit.getCommandMap().getKnownCommands();
-        for (String label : List.of("ec", "enderchest", "echest")) {
-            commands.put(label, command);
-        }
-        Bukkit.getOnlinePlayers().forEach(Player::updateCommands);
+        plugin.claimCommands();
     }
 }

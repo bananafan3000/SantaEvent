@@ -1,5 +1,5 @@
 name: DubleEc
-version: '1.0.0'
+version: '1.0.1'
 main: dev.unstablekits.dubleec.DubleEcPlugin
 api-version: '1.21'
 description: Makes every ender chest twice as big and lets ops open anyone's ender chest.

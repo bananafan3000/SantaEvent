@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.logging.Level;
 import net.kyori.adventure.text.Component;
@@ -12,6 +13,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
+import org.bukkit.command.Command;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
@@ -35,11 +37,23 @@ public final class DubleEcPlugin extends JavaPlugin {
         PluginCommand command = getCommand("ec");
         command.setExecutor(executor);
         command.setTabCompleter(executor);
-        getServer().getPluginManager().registerEvents(new ChestListener(this, command), this);
+        getServer().getPluginManager().registerEvents(new ChestListener(this), this);
 
         getServer().getScheduler().runTaskTimer(this, this::closeOutOfReach, 5, 5);
         getServer().getScheduler().runTaskTimer(this, this::saveOpenChests, 100, 100);
         getServer().getOnlinePlayers().forEach(this::takeOver);
+        // Needed when a plugin manager loads this plugin into a server that is already running.
+        getServer().getScheduler().runTask(this, this::claimCommands);
+    }
+
+    /** Makes sure these names lead here and not to another plugin, e.g. EssentialsX. */
+    void claimCommands() {
+        PluginCommand command = getCommand("ec");
+        Map<String, Command> commands = getServer().getCommandMap().getKnownCommands();
+        for (String label : List.of("ec", "enderchest", "echest")) {
+            commands.put(label, command);
+        }
+        getServer().getOnlinePlayers().forEach(Player::updateCommands);
     }
 
     @Override
