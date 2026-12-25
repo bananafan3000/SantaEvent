@@ -1,7 +1,6 @@
 package dev.unstablekits.railgun;
 
 import java.util.List;
-import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -45,16 +44,11 @@ final class RailgunItem {
         return item != null && item.getPersistentDataContainer().has(key);
     }
 
-    /** All arrows of one shot carry the same id. */
-    void markShot(Entity projectile, UUID shotId) {
-        projectile.getPersistentDataContainer().set(key, PersistentDataType.STRING, shotId.toString());
-    }
-
-    String shotId(Entity projectile) {
-        return projectile.getPersistentDataContainer().get(key, PersistentDataType.STRING);
+    void markShot(Entity projectile) {
+        projectile.getPersistentDataContainer().set(key, PersistentDataType.BOOLEAN, true);
     }
 
     boolean isShot(Entity entity) {
-        return entity != null && entity.getPersistentDataContainer().has(key, PersistentDataType.STRING);
+        return entity != null && entity.getPersistentDataContainer().has(key);
     }
 }
