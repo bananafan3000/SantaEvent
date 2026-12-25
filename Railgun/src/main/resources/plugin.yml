@@ -1,0 +1,14 @@
+name: Railgun
+version: '1.0.0'
+main: dev.unstablekits.railgun.RailgunPlugin
+api-version: '1.21'
+description: One-shot bow and crossbow that pop totems, wreck armor and break shields.
+commands:
+  railgun:
+    description: Get railgun bows or crossbows.
+    usage: /railgun <bow|crossbow> [amount]
+    permission: railgun.command
+permissions:
+  railgun.command:
+    description: Use /railgun
+    default: op
