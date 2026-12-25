@@ -15,6 +15,11 @@ import org.bukkit.util.Vector;
 /** The warden sonic boom that follows a railgun arrow. */
 final class SonicTrail {
 
+    /** Told about every stretch the arrow has flown. */
+    interface Flight {
+        void moved(Location from, Location to);
+    }
+
     private static final double SPACING = 1.5;
 
     private final Plugin plugin;
@@ -23,7 +28,7 @@ final class SonicTrail {
         this.plugin = plugin;
     }
 
-    void start(Entity arrow) {
+    void start(Entity arrow, Flight flight) {
         World world = arrow.getWorld();
         Location muzzle = arrow.getLocation();
         world.playSound(muzzle, Sound.ENTITY_WARDEN_SONIC_BOOM, SoundCategory.PLAYERS, 2f, 1.2f);
@@ -33,12 +38,16 @@ final class SonicTrail {
 
             @Override
             public void run() {
+                Location now = arrow.getLocation();
+                boolean sameWorld = now.getWorld() == last.getWorld();
+                if (sameWorld) {
+                    flight.moved(last, now);
+                }
                 if (!arrow.isValid() || arrow instanceof AbstractArrow shot && shot.isInBlock()) {
                     cancel();
                     return;
                 }
-                Location now = arrow.getLocation();
-                if (now.getWorld() == last.getWorld()) {
+                if (sameWorld) {
                     draw(last, now);
                 }
                 last = now;

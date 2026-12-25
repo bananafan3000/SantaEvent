@@ -1,5 +1,5 @@
 name: Railgun
-version: '1.2.0'
+version: '1.2.1'
 main: dev.unstablekits.railgun.RailgunPlugin
 api-version: '1.21'
 description: One-shot bow and crossbow that pop totems, wreck armor and break shields.

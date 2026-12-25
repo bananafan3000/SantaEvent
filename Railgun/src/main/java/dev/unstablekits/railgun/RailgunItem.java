@@ -48,6 +48,11 @@ final class RailgunItem {
         projectile.getPersistentDataContainer().set(key, PersistentDataType.BOOLEAN, true);
     }
 
+    /** Called once a shot has hit, so it can't hit again. */
+    void clearShot(Entity projectile) {
+        projectile.getPersistentDataContainer().remove(key);
+    }
+
     boolean isShot(Entity entity) {
         return entity != null && entity.getPersistentDataContainer().has(key);
     }
